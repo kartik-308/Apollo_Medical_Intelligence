@@ -1,0 +1,53 @@
+{
+    "general_health": [
+        "AskDocs",
+        "medical",
+        "HealthAnxiety",
+        "medical_advice"
+    ],
+    "womens_health": [
+        "PCOS",
+        "Endo",
+        "endometriosis",
+        "TwoXChromosomes",
+        "WomensHealth",
+        "birthcontrol",
+        "Periods"
+    ],
+    "skin_conditions": [
+        "acne",
+        "SkincareAddiction",
+        "tretinoin",
+        "Accutane",
+        "Rosacea",
+        "eczema",
+        "psoriasis"
+    ],
+    "mental_health": [
+        "depression",
+        "Anxiety",
+        "bipolar",
+        "ADHD",
+        "mentalhealth"
+    ],
+    "diabetes": [
+        "diabetes",
+        "diabetes_t1",
+        "diabetes_t2",
+        "Type1Diabetes"
+    ],
+    "autoimmune": [
+        "Hashimotos",
+        "Hypothyroidism",
+        "lupus",
+        "rheumatoid",
+        "Fibromyalgia"
+    ],
+    "digestive": [
+        "ibs",
+        "IBD",
+        "CrohnsDisease",
+        "UlcerativeColitis",
+        "GERD"
+    ]
+}

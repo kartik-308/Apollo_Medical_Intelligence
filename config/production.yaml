@@ -1,0 +1,39 @@
+# Apollo Production Configuration
+
+reddit:
+  client_id: "${REDDIT_CLIENT_ID}"
+  client_secret: "${REDDIT_CLIENT_SECRET}"
+  user_agent: "apollo-prototype:v1.0 (by /u/yourusername)"
+
+database:
+  url: "sqlite:///apollo_prod.db"
+  enable_caching: true
+  cache_max_age_hours: 12
+
+nlp:
+  spacy_model: "en_core_web_sm"
+  sentiment_threshold: 0.1
+  context_window_size: 50
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  cors_origins:
+    - "http://localhost:8501"
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8501
+  title: "Apollo - Treatment Intelligence"
+  api_base_url: "http://localhost:8000"
+
+logging:
+  level: "WARNING"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+performance:
+  max_posts_per_request: 200
+  processing_timeout_seconds: 180
+  parallel_processing: true
+  max_workers: 2

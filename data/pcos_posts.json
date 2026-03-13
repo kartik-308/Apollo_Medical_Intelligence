@@ -1,0 +1,57 @@
+{
+  "condition": "PCOS",
+  "total_posts": 5,
+  "scraped_at": "2026-03-13T12:10:01.283163",
+  "posts": [
+    {
+      "id": "demo1",
+      "title": "My PCOS journey - what treatments worked for me",
+      "content": "I've been dealing with PCOS for 3 years now. Metformin really helped with my insulin resistance, though I had some stomach issues at first. Birth control helped regulate my periods. Diet changes made a huge difference too - cutting sugar helped a lot.",
+      "url": "https://reddit.com/r/PCOS/demo1",
+      "timestamp": "2026-03-13T12:10:01.275521",
+      "subreddit": "PCOS",
+      "author": "demo_user1",
+      "score": 45
+    },
+    {
+      "id": "demo2",
+      "title": "Metformin side effects - need advice",
+      "content": "Started metformin 2 weeks ago and experiencing nausea and diarrhea. Doctor said it's normal but wondering how long this lasts? Also taking spironolactone for acne which seems to be helping.",
+      "url": "https://reddit.com/r/PCOS/demo2",
+      "timestamp": "2026-03-13T12:10:01.275521",
+      "subreddit": "PCOS",
+      "author": "demo_user2",
+      "score": 23
+    },
+    {
+      "id": "demo3",
+      "title": "Success story - 6 months of treatment",
+      "content": "After 6 months on metformin and lifestyle changes, my periods are finally regular! Lost 15 pounds and acne is clearing up. Side effects from metformin went away after about 3 weeks.",
+      "url": "https://reddit.com/r/PCOS/demo3",
+      "timestamp": "2026-03-13T12:10:01.275521",
+      "subreddit": "PCOS",
+      "author": "demo_user3",
+      "score": 67
+    },
+    {
+      "id": "demo4",
+      "title": "Inositol vs Metformin - experiences?",
+      "content": "My doctor suggested trying inositol before metformin. Has anyone tried both? I'm worried about metformin side effects but want something that works for insulin resistance.",
+      "url": "https://reddit.com/r/PCOS/demo4",
+      "timestamp": "2026-03-13T12:10:01.275521",
+      "subreddit": "PCOS",
+      "author": "demo_user4",
+      "score": 31
+    },
+    {
+      "id": "demo5",
+      "title": "Birth control options for PCOS",
+      "content": "Been on Yaz for 2 years for PCOS. Helped with acne and periods but weight gain is frustrating. Considering switching to something else. What has worked for others?",
+      "url": "https://reddit.com/r/PCOS/demo5",
+      "timestamp": "2026-03-13T12:10:01.275521",
+      "subreddit": "PCOS",
+      "author": "demo_user5",
+      "score": 19
+    }
+  ]
+}

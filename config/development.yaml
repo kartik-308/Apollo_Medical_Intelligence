@@ -1,0 +1,39 @@
+# Apollo Development Configuration
+
+reddit:
+  client_id: "your_reddit_client_id_here"
+  client_secret: "your_reddit_client_secret_here"
+  user_agent: "apollo-prototype:v1.0 (by /u/yourusername)"
+
+database:
+  url: "sqlite:///apollo_dev.db"
+  enable_caching: true
+  cache_max_age_hours: 24
+
+nlp:
+  spacy_model: "en_core_web_sm"
+  sentiment_threshold: 0.1
+  context_window_size: 50
+
+api:
+  host: "localhost"
+  port: 8000
+  debug: true
+  cors_origins:
+    - "http://localhost:8501"
+
+dashboard:
+  host: "localhost"
+  port: 8501
+  title: "Apollo - Treatment Intelligence"
+  api_base_url: "http://localhost:8000"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+performance:
+  max_posts_per_request: 500
+  processing_timeout_seconds: 300
+  parallel_processing: true
+  max_workers: 4

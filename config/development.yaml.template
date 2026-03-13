@@ -1,0 +1,31 @@
+# Apollo Development Configuration Template
+# Copy this file to development.yaml and fill in your Reddit API credentials
+
+reddit:
+  client_id: "your_reddit_client_id_here"
+  client_secret: "your_reddit_client_secret_here"
+  user_agent: "apollo-prototype:v1.0 (by /u/yourusername)"
+
+api:
+  host: "localhost"
+  port: 8000
+  cors_origins:
+    - "http://localhost:8501"
+    - "http://127.0.0.1:8501"
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+
+dashboard:
+  host: "localhost"
+  port: 8501
+  title: "Apollo Treatment Intelligence"
+
+nlp:
+  spacy_model: "en_core_web_sm"
+  sentiment_threshold: 0.1
+  context_window_size: 50
+  max_workers: 4
+
+logging:
+  level: "info"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

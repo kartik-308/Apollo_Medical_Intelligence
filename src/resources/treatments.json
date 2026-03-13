@@ -1,0 +1,198 @@
+{
+    "metformin": [
+        "metformin",
+        "glucophage",
+        "fortamet",
+        "glumetza",
+        "riomet"
+    ],
+    "spironolactone": [
+        "spironolactone",
+        "aldactone",
+        "spiro"
+    ],
+    "birth_control": [
+        "birth control",
+        "oral contraceptive",
+        "the pill",
+        "bc",
+        "contraceptive pill",
+        "yaz",
+        "yasmin",
+        "ortho tri-cyclen",
+        "lo loestrin",
+        "seasonique",
+        "nuvaring",
+        "mirena",
+        "skyla",
+        "kyleena"
+    ],
+    "inositol": [
+        "inositol",
+        "myo-inositol",
+        "d-chiro-inositol",
+        "ovasitol",
+        "pregnositol"
+    ],
+    "berberine": [
+        "berberine"
+    ],
+    "spearmint_tea": [
+        "spearmint tea",
+        "spearmint",
+        "mint tea"
+    ],
+    "saw_palmetto": [
+        "saw palmetto"
+    ],
+    "tretinoin": [
+        "tretinoin",
+        "retin-a",
+        "retinoid",
+        "retinoic acid",
+        "adapalene",
+        "differin",
+        "tazorac",
+        "tazarotene"
+    ],
+    "accutane": [
+        "accutane",
+        "isotretinoin",
+        "roaccutane",
+        "claravis",
+        "amnesteem",
+        "myorisan",
+        "zenatane"
+    ],
+    "benzoyl_peroxide": [
+        "benzoyl peroxide",
+        "bp",
+        "benzac",
+        "panoxyl",
+        "clearasil"
+    ],
+    "clomid": [
+        "clomid",
+        "clomiphene",
+        "serophene"
+    ],
+    "letrozole": [
+        "letrozole",
+        "femara"
+    ],
+    "ozempic": [
+        "ozempic",
+        "semaglutide",
+        "wegovy",
+        "rybelsus"
+    ],
+    "mounjaro": [
+        "mounjaro",
+        "tirzepatide",
+        "zepbound"
+    ],
+    "victoza": [
+        "victoza",
+        "liraglutide",
+        "saxenda"
+    ],
+    "provera": [
+        "provera",
+        "medroxyprogesterone",
+        "depo-provera",
+        "depo"
+    ],
+    "progesterone": [
+        "progesterone",
+        "prometrium",
+        "crinone",
+        "endometrin"
+    ],
+    "estrogen": [
+        "estrogen",
+        "estradiol",
+        "premarin",
+        "climara",
+        "vivelle",
+        "estrace"
+    ],
+    "levothyroxine": [
+        "levothyroxine",
+        "synthroid",
+        "levoxyl",
+        "tirosint",
+        "unithroid"
+    ],
+    "liothyronine": [
+        "liothyronine",
+        "cytomel",
+        "triostat"
+    ],
+    "armour_thyroid": [
+        "armour thyroid",
+        "nature-throid",
+        "wp thyroid",
+        "desiccated thyroid"
+    ],
+    "vitamin_d": [
+        "vitamin d",
+        "vitamin d3",
+        "cholecalciferol",
+        "ergocalciferol",
+        "calcitriol"
+    ],
+    "omega_3": [
+        "omega 3",
+        "omega-3",
+        "fish oil",
+        "dha",
+        "epa"
+    ],
+    "magnesium": [
+        "magnesium",
+        "magnesium glycinate",
+        "magnesium oxide",
+        "magnesium citrate"
+    ],
+    "zinc": [
+        "zinc",
+        "zinc picolinate",
+        "zinc gluconate"
+    ],
+    "chromium": [
+        "chromium",
+        "chromium picolinate"
+    ],
+    "cinnamon": [
+        "cinnamon",
+        "cinnamon extract",
+        "ceylon cinnamon"
+    ],
+    "green_tea": [
+        "green tea",
+        "green tea extract",
+        "egcg"
+    ],
+    "probiotics": [
+        "probiotics",
+        "lactobacillus",
+        "bifidobacterium",
+        "acidophilus"
+    ],
+    "n_acetylcysteine": [
+        "n-acetylcysteine",
+        "nac",
+        "acetylcysteine"
+    ],
+    "alpha_lipoic_acid": [
+        "alpha lipoic acid",
+        "ala",
+        "alpha-lipoic acid"
+    ],
+    "coq10": [
+        "coq10",
+        "coenzyme q10",
+        "ubiquinol",
+        "ubiquinone"
+    ]
+}
