@@ -92,18 +92,14 @@ async def analyze_condition(request: AnalysisRequest):
         # Step 2: Initialize components
         logger.info("Initializing analysis components...")
         
-        # Initialize Reddit scraper
+        # Initialize Reddit scraper (uses public JSON API, no credentials needed)
         try:
             from scraper.reddit_scraper import RedditScraper
             reddit_config = config.get("reddit", {})
-            
-            if not reddit_config.get("client_id") or reddit_config.get("client_id") == "your_reddit_client_id_here":
-                raise ValueError("Reddit API credentials not configured. Please set up config/development.yaml")
-            
             scraper = RedditScraper(
-                client_id=reddit_config["client_id"],
-                client_secret=reddit_config["client_secret"],
-                user_agent=reddit_config["user_agent"]
+                client_id=reddit_config.get("client_id", ""),
+                client_secret=reddit_config.get("client_secret", ""),
+                user_agent=reddit_config.get("user_agent", "apollo-prototype:v1.0")
             )
             logger.info("Reddit scraper initialized")
         except Exception as e:

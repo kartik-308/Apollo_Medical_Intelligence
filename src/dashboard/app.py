@@ -213,19 +213,37 @@ def display_treatment_insights(insights: Dict[str, Any]) -> None:
     """
     condition = insights.get("condition", "Unknown")
     total_posts = insights.get("total_posts_analyzed", 0)
-    treatments = insights.get("treatments", {})
     overall_side_effects = insights.get("overall_side_effects", [])
-    
+
+    # API returns treatments as a list — convert to dict keyed by treatment_name
+    raw_treatments = insights.get("treatments", [])
+    if isinstance(raw_treatments, list):
+        treatments = {
+            t["treatment_name"]: {
+                "mentions": t.get("mention_count", 0),
+                "positive_sentiment_percentage": t.get("positive_sentiment_percentage", 0),
+                "negative_sentiment_percentage": t.get("negative_sentiment_percentage", 0),
+                "neutral_sentiment_percentage": t.get("neutral_sentiment_percentage", 0),
+                "average_sentiment_score": t.get("average_sentiment_score", 0),
+                "common_side_effects": t.get("common_side_effects", []),
+                "timeline": t.get("timeline", {}),
+                "sources": t.get("source_posts", []),
+            }
+            for t in raw_treatments
+        }
+    else:
+        treatments = raw_treatments
+
     # Overview metrics
     st.markdown(f"### 📊 Analysis Overview for **{condition}**")
-    
+
     col1, col2, col3 = st.columns(3)
     with col1:
         st.metric("Posts Analyzed", total_posts)
     with col2:
         st.metric("Treatments Found", len(treatments))
     with col3:
-        total_mentions = sum(treatment.get("mentions", 0) for treatment in treatments.values())
+        total_mentions = sum(t.get("mentions", 0) for t in treatments.values())
         st.metric("Total Mentions", total_mentions)
     
     if not treatments:

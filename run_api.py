@@ -56,12 +56,12 @@ def main():
     print(f"📖 API documentation: http://{host}:{port}/docs")
     print(f"🔧 Debug mode: {'enabled' if debug else 'disabled'}")
     
-    # Start the server
+    # Start the server (reload disabled to avoid venv file-watch conflicts)
     uvicorn.run(
         "src.api.main:app",
         host=host,
         port=port,
-        reload=debug,
+        reload=False,
         log_level="info" if debug else "warning"
     )
 
