@@ -108,17 +108,6 @@ def render_best_treatment_summary(treatments: Dict[str, Any], condition: str) ->
 </div>
 """, unsafe_allow_html=True)
 
-    best_name     = top[0][0].title()
-    best_pos      = top[0][2].get("positive_sentiment_percentage", 0)
-    best_mentions = top[0][2].get("mentions", 0)
-    st.markdown(f"""
-<div class='summary-box'>
-  <strong>{best_name}</strong> ranks highest for <strong>{condition.title()}</strong> —
-  {best_pos:.0f}% positive sentiment across {best_mentions} mentions.
-  Scores are weighted by evidence volume (35%), sentiment (30%), sentiment balance (20%), and side effects (15%).
-</div>
-""", unsafe_allow_html=True)
-
     with st.expander("Full treatment ranking"):
         rows = [{
             "Treatment":   name.title(),

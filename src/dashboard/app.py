@@ -5,6 +5,7 @@ Main Streamlit dashboard application.
 import streamlit as st
 import requests
 import logging
+import math
 from typing import Dict, Any, Optional
 
 from components import (
@@ -232,6 +233,124 @@ Enter a medical condition in the sidebar and click <strong style='color:#c9d1d9;
 """, unsafe_allow_html=True)
 
 
+def _insight(html: str):
+    """Render a styled insight summary box."""
+    st.markdown(
+        f"<div class='summary-box' style='margin-top:0.6rem;'>{html}</div>",
+        unsafe_allow_html=True
+    )
+
+
+def _top_treatment(treatments: dict) -> str:
+    """Return the name of the top treatment using the same composite scoring as the ranking cards."""
+    if not treatments:
+        return "N/A"
+
+    min_mentions     = 3
+    eligible         = {k: v for k, v in treatments.items() if v.get("mentions", 0) >= min_mentions} or treatments
+    max_mentions     = max(t.get("mentions", 0) for t in eligible.values()) or 1
+    max_side_effects = max(len(t.get("common_side_effects", [])) for t in eligible.values()) or 1
+
+    best_name, best_score = None, -1.0
+    for name, data in eligible.items():
+        mentions        = data.get("mentions", 0)
+        pos_pct         = data.get("positive_sentiment_percentage", 0)
+        neg_pct         = data.get("negative_sentiment_percentage", 0)
+        mention_score   = math.log1p(mentions) / math.log1p(max_mentions)
+        sentiment_score = pos_pct / 100
+        balance_score   = (pos_pct - neg_pct + 100) / 200
+        side_fx_score   = 1 - (len(data.get("common_side_effects", [])) / max_side_effects)
+        composite       = mention_score * 0.35 + sentiment_score * 0.30 + balance_score * 0.20 + side_fx_score * 0.15
+        if composite > best_score:
+            best_score, best_name = composite, name
+
+    return best_name.title() if best_name else "N/A"
+
+
+def _credibility_insight(credibility_summary: dict):
+    if not credibility_summary:
+        return
+    reddit = credibility_summary.get("reddit", {})
+    pubmed = credibility_summary.get("pubmed", {})
+    r_score = reddit.get("average_score", 0)
+    p_score = pubmed.get("average_score", 0)
+    r_count = reddit.get("count", 0)
+    p_count = pubmed.get("count", 0)
+    _insight(
+        f"Reddit posts score an average of <strong>{r_score}/100</strong> across {r_count} posts — "
+        f"valuable for capturing real patient experiences but inherently anecdotal. "
+        f"PubMed abstracts score <strong>{p_score}/100</strong> across {p_count} articles — "
+        f"peer-reviewed and clinically grounded. "
+        f"Together they provide a more complete picture than either source alone."
+    )
+
+
+def _sentiment_insight(treatments: dict):
+    if not treatments:
+        return
+    total_mentions = sum(d.get("mentions", 0) for d in treatments.values()) or 1
+    overall_pos = sum(
+        d.get("positive_sentiment_percentage", 0) * d.get("mentions", 0)
+        for d in treatments.values()
+    ) / total_mentions
+
+    most_positive = max(treatments.items(), key=lambda x: x[1].get("positive_sentiment_percentage", 0))
+    most_negative = max(treatments.items(), key=lambda x: x[1].get("negative_sentiment_percentage", 0))
+
+    _insight(
+        f"Overall, <strong>{overall_pos:.0f}%</strong> of treatment mentions carry positive sentiment. "
+        f"<strong>{most_positive[0].title()}</strong> has the highest positive sentiment at "
+        f"{most_positive[1].get('positive_sentiment_percentage', 0):.0f}%, while "
+        f"<strong>{most_negative[0].title()}</strong> has the most negative sentiment at "
+        f"{most_negative[1].get('negative_sentiment_percentage', 0):.0f}%. "
+        f"Sentiment reflects how patients describe their experience — not clinical efficacy."
+    )
+
+
+def _side_effects_insight(overall_side_effects: list, treatments: dict):
+    top_fx = None
+    if overall_side_effects:
+        item = overall_side_effects[0]
+        if isinstance(item, (list, tuple)) and len(item) >= 2:
+            top_fx = f"{str(item[0]).title()} (reported {item[1]} times)"
+        elif isinstance(item, dict):
+            top_fx = f"{item.get('side_effect', '').title()} (reported {item.get('frequency', 0)} times)"
+
+    treatments_with_fx = sum(
+        1 for d in treatments.values() if d.get("common_side_effects")
+    )
+    fx_line = f"The most frequently reported side effect is <strong>{top_fx}</strong>. " if top_fx else ""
+    _insight(
+        f"{fx_line}"
+        f"Side effects were identified for <strong>{treatments_with_fx}</strong> out of "
+        f"<strong>{len(treatments)}</strong> treatments. "
+        f"These are extracted directly from patient descriptions — capturing real-world tolerability "
+        f"that clinical trials often underreport."
+    )
+
+
+def _timeline_insight(treatments: dict):
+    tl_treatments = [
+        (name, d["timeline"]["avg_days"])
+        for name, d in treatments.items()
+        if d.get("timeline", {}).get("avg_days") is not None
+    ]
+    if not tl_treatments:
+        _insight("Not enough timeline data was found in this analysis to draw conclusions.")
+        return
+
+    fastest = min(tl_treatments, key=lambda x: x[1])
+    slowest = max(tl_treatments, key=lambda x: x[1])
+    _insight(
+        f"Timeline data was extracted from {len(tl_treatments)} treatments. "
+        f"<strong>{fastest[0].title()}</strong> has the shortest average timeline at "
+        f"<strong>{fastest[1]} days</strong>, while "
+        f"<strong>{slowest[0].title()}</strong> takes the longest at "
+        f"<strong>{slowest[1]} days</strong> on average. "
+        f"These figures are derived from patient-reported durations — not prescribed treatment lengths."
+    )
+
+
 def display_treatment_insights(insights: Dict[str, Any]) -> None:
     condition = insights.get("condition", "Unknown")
     total_posts = insights.get("total_posts_analyzed", 0)
@@ -271,24 +390,47 @@ def display_treatment_insights(insights: Dict[str, Any]) -> None:
 
     st.markdown("---")
     render_best_treatment_summary(treatments, condition)
+    _insight(
+        f"Based on a weighted composite of evidence volume, sentiment, and side effects, "
+        f"the top-ranked treatment for <strong>{condition.title()}</strong> is "
+        f"<strong>{_top_treatment(treatments)}</strong>. "
+        f"This ranking balances how much data exists with how positively patients respond — "
+        f"not just which treatment is mentioned most."
+    )
 
     st.markdown("---")
     render_credibility(insights.get("credibility_summary"))
+    _credibility_insight(insights.get("credibility_summary"))
 
     st.markdown("---")
     render_treatment_comparison(treatments)
+    _insight(
+        f"Across all analyzed documents, <strong>{len(treatments)}</strong> distinct treatments were identified "
+        f"for <strong>{condition.title()}</strong>. "
+        f"The chart above shows mention frequency colored by positive sentiment — "
+        f"treatments in green are both frequently discussed and positively received."
+    )
 
     st.markdown("---")
     render_sentiment_analysis(treatments)
+    _sentiment_insight(treatments)
 
     st.markdown("---")
     render_side_effects(overall_side_effects, treatments)
+    _side_effects_insight(overall_side_effects, treatments)
 
     st.markdown("---")
     render_timelines(treatments)
+    _timeline_insight(treatments)
 
     st.markdown("---")
     render_sources(treatments)
+    all_sources = set(s for d in treatments.values() for s in d.get("sources", []))
+    _insight(
+        f"All <strong>{len(all_sources)}</strong> insights above are traceable to their original sources. "
+        f"Reddit links point to the exact post; PubMed links open the clinical abstract. "
+        f"This transparency allows you to verify any claim directly."
+    )
 
 
 if __name__ == "__main__":
