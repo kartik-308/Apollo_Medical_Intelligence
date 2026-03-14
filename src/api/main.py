@@ -4,6 +4,7 @@ FastAPI application main module.
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 import logging
 import sys
 import os
@@ -32,23 +33,43 @@ app = FastAPI(
 
 # Get CORS origins from config
 cors_origins = config.get("api", {}).get("cors_origins", [
-    "http://localhost:8501",  # Streamlit dashboard
+    "http://localhost:8501",
     "http://127.0.0.1:8501",
-    "http://localhost:3000",  # React dev server
-    "http://127.0.0.1:3000"
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
+    "null",  # file:// origin
+    "*"
 ])
 
 # Add CORS middleware for dashboard integration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=cors_origins,
-    allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 
 # Include API routes
 app.include_router(router, prefix="/api/v1")
+
+# Serve frontend static files
+_frontend_dir = os.path.join(os.path.dirname(__file__), '..', '..', 'frontend')
+_frontend_dir = os.path.abspath(_frontend_dir)
+if os.path.isdir(_frontend_dir):
+    @app.get("/")
+    async def serve_index():
+        return FileResponse(os.path.join(_frontend_dir, "index.html"), headers={"Cache-Control": "no-store"})
+
+    @app.get("/app.js")
+    async def serve_js():
+        return FileResponse(os.path.join(_frontend_dir, "app.js"), headers={"Cache-Control": "no-store"})
+
+    @app.get("/style.css")
+    async def serve_css():
+        return FileResponse(os.path.join(_frontend_dir, "style.css"), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/health", response_model=HealthResponse)

@@ -67,3 +67,24 @@ class HealthResponse(BaseModel):
     service: str
     timestamp: datetime
     components: Dict[str, Any]
+
+
+class SymptomRequest(BaseModel):
+    symptoms: List[str] = Field(..., min_length=1)
+    age: Optional[int] = Field(None, ge=1, le=120)
+    gender: Optional[str] = None
+    duration_weeks: Optional[int] = Field(None, ge=0)
+
+
+class DiseasePrediction(BaseModel):
+    disease: str
+    confidence: float
+    matched_symptoms: List[str]
+    description: str
+    symptom_count: int
+
+
+class SymptomResponse(BaseModel):
+    success: bool
+    predictions: List[DiseasePrediction] = []
+    error_message: Optional[str] = None

@@ -9,30 +9,30 @@ import plotly.express as px
 import plotly.graph_objects as go
 from typing import List, Dict, Any, Tuple
 
-# Shared plot theme
+# Turquoise Harmony plot theme
 PLOT_THEME = dict(
-    paper_bgcolor="#0d1117",
-    plot_bgcolor="#0d1117",
-    font=dict(color="#c9d1d9", family="Inter, sans-serif", size=12),
-    xaxis=dict(gridcolor="#21262d", linecolor="#30363d"),
-    yaxis=dict(gridcolor="#21262d", linecolor="#30363d"),
+    paper_bgcolor="#ffffff",
+    plot_bgcolor="#f0f9ff",
+    font=dict(color="#03045E", family="Inter, sans-serif", size=12),
+    xaxis=dict(gridcolor="#e0f7fa", linecolor="#90E0EF"),
+    yaxis=dict(gridcolor="#e0f7fa", linecolor="#90E0EF"),
     margin=dict(l=40, r=20, t=40, b=40),
 )
 
 COLORS = {
-    "blue":   "#58a6ff",
-    "green":  "#3fb950",
-    "red":    "#f85149",
-    "purple": "#bc8cff",
-    "orange": "#d29922",
-    "teal":   "#39d353",
-    "muted":  "#8b949e",
-    "gold":   "#d4a017",
-    "silver": "#8b949e",
-    "bronze": "#b87333",
+    "blue":   "#0077B6",
+    "green":  "#06D6A0",
+    "red":    "#EF476F",
+    "purple": "#7B2D8B",
+    "orange": "#FFB703",
+    "teal":   "#00B4D8",
+    "muted":  "#90E0EF",
+    "gold":   "#FFB703",
+    "silver": "#90E0EF",
+    "bronze": "#48CAE4",
 }
 
-SENTIMENT_COLORS = ["#3fb950", "#f85149", "#8b949e"]  # positive, negative, neutral
+SENTIMENT_COLORS = ["#06D6A0", "#EF476F", "#90E0EF"]  # positive, negative, neutral
 
 
 def _section(title: str):
@@ -146,7 +146,7 @@ def render_treatment_comparison(treatments: Dict[str, Any]) -> None:
         fig = px.bar(
             df, x="Treatment", y="Mentions",
             color="Positive Sentiment",
-            color_continuous_scale=[[0, "#f85149"], [0.5, "#d29922"], [1, "#3fb950"]],
+            color_continuous_scale=[[0, "#EF476F"], [0.5, "#FFB703"], [1, "#06D6A0"]],
             hover_data=["Positive Sentiment", "Sources"],
         )
         fig.update_layout(
@@ -241,7 +241,7 @@ def render_side_effects(overall_side_effects: List, treatments: Dict[str, Any]) 
                     df.head(10), x="Frequency", y="Side Effect",
                     orientation="h",
                     color="Frequency",
-                    color_continuous_scale=[[0, "#21262d"], [1, "#f85149"]],
+                    color_continuous_scale=[[0, "#e0f7fa"], [1, "#EF476F"]],
                 )
                 fig.update_layout(
                     **PLOT_THEME,
@@ -303,7 +303,7 @@ def render_timelines(treatments: Dict[str, Any]) -> None:
         fig = px.bar(
             df, x="Treatment", y="Average Days",
             color="Timeline Mentions",
-            color_continuous_scale=[[0, "#1c2128"], [1, "#58a6ff"]],
+            color_continuous_scale=[[0, "#e0f7fa"], [1, "#0077B6"]],
             hover_data=["Min Days", "Max Days", "Timeline Mentions"],
         )
         fig.update_layout(

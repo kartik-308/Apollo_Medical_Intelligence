@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apollo Medical Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-wrap">
+
+  <!-- SPLASH -->
+  <div id="splash">
+    <div class="splash-inner">
+      <div class="splash-logo-wrap">
+        <svg width="76" height="76" viewBox="0 0 76 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="38" cy="38" r="36" stroke="#90E0EF" stroke-width="2" fill="rgba(0,180,216,0.1)"/>
+          <rect x="32" y="20" width="12" height="36" rx="4" fill="#ffffff"/>
+          <rect x="20" y="32" width="36" height="12" rx="4" fill="#ffffff"/>
+          <circle cx="38" cy="38" r="5" fill="#00B4D8"/>
+        </svg>
+      </div>
+      <div class="splash-welcome">Welcome to</div>
+      <div class="splash-title">Apollo</div>
+      <div class="splash-subtitle">Medical Intelligence</div>
+      <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg class="nav-logo-svg" width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <circle cx="13" cy="13" r="12" stroke="#00B4D8" stroke-width="1.5" fill="#e0f7fa"/>
+        <rect x="11" y="6" width="4" height="14" rx="1.5" fill="#0077B6"/>
+        <rect x="6" y="11" width="14" height="4" rx="1.5" fill="#0077B6"/>
+      </svg>
+      Apollo <span class="nav-highlight">Medical Intelligence</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active" onclick="showPage('home',this);return false">Home</a></li>
+      <li><a href="#" onclick="showPage('symptoms',this);return false">Symptom Checker</a></li>
+      <li><a href="#" onclick="showPage('consult',this);return false" class="nav-consult-link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Connect with a Doctor
+      </a></li>
+      <li><a href="#" onclick="showPage('about',this);return false">About</a></li>
+      <li><a href="#" onclick="showPage('contact',this);return false">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <div class="page-section" id="page-home">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="6"/></svg>
+          AI-Powered · Evidence-Based
+        </div>
+        <h1>Apollo Medical Intelligence</h1>
+        <p>Aggregated insights from thousands of patient experiences, analyzed with NLP</p>
+      </div>
+    </section>
+    <main class="main-content">
+      <div class="search-card">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0077B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Analyze a Medical Condition
+        </h2>
+        <div class="search-row">
+          <input type="text" id="conditionInput" placeholder="e.g. PCOS, diabetes, acne, hypothyroidism..." />
+          <button class="btn-primary" id="analyzeBtn" onclick="analyze()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Analyze
+          </button>
+        </div>
+        <div class="popular-section">
+          <p class="popular-label">Common Conditions</p>
+          <div class="pill-grid">
+            <button class="pill" onclick="setCondition('PCOS')">PCOS</button>
+            <button class="pill" onclick="setCondition('Diabetes')">Diabetes</button>
+            <button class="pill" onclick="setCondition('Acne')">Acne</button>
+            <button class="pill" onclick="setCondition('Eczema')">Eczema</button>
+            <button class="pill" onclick="setCondition('Hypothyroidism')">Hypothyroidism</button>
+            <button class="pill" onclick="setCondition('Endometriosis')">Endometriosis</button>
+            <button class="pill" onclick="setCondition('Migraine')">Migraine</button>
+            <button class="pill" onclick="setCondition('Depression')">Depression</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Analyzing patient discussions — this usually takes 45–90 seconds, please wait...</p>
+      </div>
+      <div id="errorState" class="error-card hidden">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="errorMsg"></span>
+      </div>
+
+      <div id="results" class="hidden">
+        <div class="metrics-row" id="metricsRow"></div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('summary',this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Summary
+            <span class="tab-new-badge">New</span>
+          </button>
+          <button class="tab-btn" onclick="switchTab('rankings',this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 20 18 10"/><polyline points="12 20 12 4"/><polyline points="6 20 6 14"/></svg>
+            Rankings
+          </button>
+          <button class="tab-btn" onclick="switchTab('sentiment',this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Sentiment
+          </button>
+          <button class="tab-btn" onclick="switchTab('sideeffects',this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Side Effects
+          </button>
+          <button class="tab-btn" onclick="switchTab('timelines',this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Timelines
+          </button>
+          <button class="tab-btn" onclick="switchTab('sources',this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            Sources
+          </button>
+        </div>
+        <div class="tab-content">
+          <div id="tab-summary"     class="tab-panel active"></div>
+          <div id="tab-rankings"    class="tab-panel hidden"></div>
+          <div id="tab-sentiment"   class="tab-panel hidden"></div>
+          <div id="tab-sideeffects" class="tab-panel hidden"></div>
+          <div id="tab-timelines"   class="tab-panel hidden"></div>
+          <div id="tab-sources"     class="tab-panel hidden"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- SYMPTOM CHECKER -->
+  <div class="page-section hidden" id="page-symptoms">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">Clinical Pattern Matching</div>
+        <h1>Symptom Checker</h1>
+        <p>Describe your symptoms to receive a ranked list of possible conditions</p>
+      </div>
+    </section>
+    <main class="main-content">
+      <div class="search-card">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0077B6" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Enter Your Symptoms
+        </h2>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:1.4rem">Type each symptom and press Enter to add it. Optional fields improve accuracy.</p>
+        <div class="symptom-form">
+          <div class="form-group">
+            <label class="form-label">Symptoms <span style="color:var(--red)">*</span></label>
+            <div class="tag-input-wrap" id="tagWrap" onclick="document.getElementById('tagInput').focus()">
+              <input type="text" id="tagInput" placeholder="Type a symptom and press Enter..." />
+            </div>
+            <div id="tagList" class="tag-list"></div>
+          </div>
+          <div class="optional-grid">
+            <div class="form-group">
+              <label class="form-label">Age <span class="optional-badge">optional</span></label>
+              <input type="number" id="ageInput" placeholder="e.g. 28" min="1" max="120" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Gender <span class="optional-badge">optional</span></label>
+              <select id="genderInput" class="form-input">
+                <option value="">Select gender</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="other">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Duration <span class="optional-badge">optional</span></label>
+              <select id="durationInput" class="form-input">
+                <option value="">Select duration</option>
+                <option value="1">Less than 1 week</option>
+                <option value="2">1–2 weeks</option>
+                <option value="4">2–4 weeks</option>
+                <option value="8">1–2 months</option>
+                <option value="24">3–6 months</option>
+                <option value="52">6+ months</option>
+              </select>
+            </div>
+          </div>
+          <div class="popular-section">
+            <p class="popular-label">Quick Add</p>
+            <div class="pill-grid">
+              <button class="pill" onclick="addTag('fatigue')">Fatigue</button>
+              <button class="pill" onclick="addTag('weight gain')">Weight gain</button>
+              <button class="pill" onclick="addTag('hair loss')">Hair loss</button>
+              <button class="pill" onclick="addTag('irregular periods')">Irregular periods</button>
+              <button class="pill" onclick="addTag('acne')">Acne</button>
+              <button class="pill" onclick="addTag('bloating')">Bloating</button>
+              <button class="pill" onclick="addTag('anxiety')">Anxiety</button>
+              <button class="pill" onclick="addTag('joint pain')">Joint pain</button>
+              <button class="pill" onclick="addTag('headaches')">Headaches</button>
+              <button class="pill" onclick="addTag('nausea')">Nausea</button>
+              <button class="pill" onclick="addTag('brain fog')">Brain fog</button>
+              <button class="pill" onclick="addTag('pelvic pain')">Pelvic pain</button>
+            </div>
+          </div>
+          <button class="btn-primary" id="symptomBtn" onclick="checkSymptoms()" style="margin-top:1.1rem;align-self:flex-start">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Check Disease
+          </button>
+        </div>
+      </div>
+      <div id="symptomLoading" class="loading-state hidden"><div class="spinner"></div><p>Analyzing your symptoms...</p></div>
+      <div id="symptomError" class="error-card hidden"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span id="symptomErrorMsg"></span></div>
+      <div id="symptomResults" class="hidden"></div>
+    </main>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="page-section hidden" id="page-about">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">Our Mission</div>
+        <h1>About Apollo</h1>
+        <p>Bridging the gap between patient experiences and evidence-based medicine</p>
+      </div>
+    </section>
+    <main class="main-content">
+      <div class="search-card" style="margin-bottom:1.5rem">
+        <h2 style="color:var(--navy);margin-bottom:1rem;font-size:1.05rem">What is Apollo?</h2>
+        <p style="font-size:0.9rem;line-height:1.85;color:#334155">
+          Apollo Medical Intelligence is an AI-powered treatment research platform that aggregates and analyzes real-world patient discussions from Reddit and peer-reviewed abstracts from PubMed. Using advanced Natural Language Processing, Apollo extracts meaningful insights about treatments, side effects, sentiment, and recovery timelines — giving patients and caregivers a clearer picture of what to expect.
+        </p>
+        <p style="font-size:0.9rem;line-height:1.85;color:#334155;margin-top:0.9rem">
+          Built for the modern patient who wants more than a generic search result, Apollo surfaces the lived experiences of thousands of people dealing with the same conditions — ranked, scored, and made actionable. Whether you're researching PCOS, diabetes, thyroid disorders, or skin conditions, Apollo helps you ask better questions before your next doctor's visit.
+        </p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <h3>Data Collection</h3>
+          <p>Scrapes patient discussions from Reddit communities and fetches clinical abstracts from PubMed's open API.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg></div>
+          <h3>NLP Processing</h3>
+          <p>Uses spaCy and VADER to extract treatment mentions, sentiment, side effects, and timelines from text.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="18 20 18 10"/><polyline points="12 20 12 4"/><polyline points="6 20 6 14"/></svg></div>
+          <h3>Smart Rankings</h3>
+          <p>Treatments scored using a composite of mention volume, positive sentiment, and side-effect burden.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h3>Symptom Checker</h3>
+          <p>Weighted keyword scoring with demographic context to suggest possible conditions from symptoms.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+          <h3>Source Traceability</h3>
+          <p>Every insight links back to its original Reddit post or PubMed abstract for direct verification.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3>Privacy First</h3>
+          <p>Apollo only reads publicly available posts. No personal data is stored, tracked, or shared.</p>
+        </div>
+      </div>
+      <div class="search-card" style="margin-top:0">
+        <h2 style="color:var(--navy);margin-bottom:0.8rem;font-size:0.95rem">Disclaimer</h2>
+        <p style="font-size:0.85rem;line-height:1.8;color:var(--muted)">Apollo is a research and informational tool only. It does not provide medical diagnoses, prescriptions, or clinical advice. All insights are derived from crowdsourced patient experiences and may not reflect clinical best practices. Always consult a qualified healthcare professional before making any medical decisions.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="page-section hidden" id="page-contact">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">Support</div>
+        <h1>Contact Us</h1>
+        <p>Reach out for queries, feedback, or support — we respond within 24 hours</p>
+      </div>
+    </section>
+    <main class="main-content">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">
+        <div class="search-card">
+          <h2 style="color:var(--navy);margin-bottom:1.2rem;font-size:0.95rem">Customer Care</h2>
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div><div class="contact-label">Helpline (Toll-Free)</div><div class="contact-value">1800-103-4567</div><div class="contact-sub">Mon–Sat, 9:00 AM – 6:00 PM IST</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+            <div><div class="contact-label">Direct Support</div><div class="contact-value">+91 98201 34567</div><div class="contact-sub">For urgent queries</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><div class="contact-label">Email Support</div><div class="contact-value">support@apollomediq.in</div><div class="contact-sub">Response within 24 hours</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            <div><div class="contact-label">Registered Office</div><div class="contact-value">Apollo MediQ Technologies Pvt. Ltd.</div><div class="contact-sub">Plot 14, Sector 44, Gurugram, Haryana – 122003</div></div>
+          </div>
+        </div>
+        <div class="search-card">
+          <h2 style="color:var(--navy);margin-bottom:1.2rem;font-size:0.95rem">Send a Message</h2>
+          <div class="contact-form">
+            <div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-input" placeholder="e.g. Priya Sharma" /></div>
+            <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="you@example.com" /></div>
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <select class="form-input">
+                <option value="">Select a topic</option>
+                <option>General Query</option>
+                <option>Technical Issue</option>
+                <option>Feedback / Suggestion</option>
+                <option>Data / Privacy Concern</option>
+                <option>Partnership Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Message</label><textarea class="form-input" rows="4" placeholder="Describe your query in detail..."></textarea></div>
+            <button class="btn-primary" onclick="submitContact()" style="width:100%">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Send Message
+            </button>
+            <div id="contactSuccess" class="hidden" style="margin-top:0.7rem;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:8px;padding:0.7rem 1rem;font-size:0.84rem;font-weight:600">Message sent — we'll get back to you within 24 hours.</div>
+          </div>
+        </div>
+      </div>
+      <div class="search-card">
+        <h2 style="color:var(--navy);margin-bottom:1.1rem;font-size:0.95rem">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item"><summary>Is Apollo a substitute for a doctor?</summary><p>No. Apollo is an informational research tool. It helps you understand treatment patterns from patient experiences, but does not replace professional medical advice.</p></details>
+          <details class="faq-item"><summary>Is my data stored when I use Apollo?</summary><p>No personal data is collected or stored. Apollo only reads publicly available Reddit posts and PubMed abstracts.</p></details>
+          <details class="faq-item"><summary>How accurate is the Symptom Checker?</summary><p>The Symptom Checker uses weighted keyword matching and is not a clinical diagnostic tool. Confidence scores indicate pattern similarity, not medical certainty.</p></details>
+          <details class="faq-item"><summary>How can I report incorrect information?</summary><p>Email us at <strong>support@apollomediq.in</strong> with the condition name and the specific insight you believe is inaccurate.</p></details>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- CONNECT WITH A DOCTOR -->
+  <div class="page-section hidden" id="page-consult">
+    <section class="hero hero-consult">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+          Verified Doctors · Secure &amp; Private
+        </div>
+        <h1>Connect with a Doctor</h1>
+        <p>Book a virtual consultation with a licensed physician — video or voice, at your convenience</p>
+      </div>
+    </section>
+    <main class="main-content">
+
+      <!-- Step indicator -->
+      <div class="consult-steps" id="consultSteps">
+        <div class="consult-step active" id="step-ind-1">
+          <div class="step-num">1</div><div class="step-label">Your Details</div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="consult-step" id="step-ind-2">
+          <div class="step-num">2</div><div class="step-label">Choose Mode</div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="consult-step" id="step-ind-3">
+          <div class="step-num">3</div><div class="step-label">Confirm</div>
+        </div>
+      </div>
+
+      <!-- STEP 1: Patient details -->
+      <div id="consult-step-1" class="consult-panel">
+        <div class="search-card">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0077B6" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Patient Information
+          </h2>
+          <div class="consult-form-grid">
+            <div class="form-group">
+              <label class="form-label">Full Name <span style="color:var(--red)">*</span></label>
+              <input type="text" id="c-name" class="form-input" placeholder="e.g. Priya Sharma" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Age <span style="color:var(--red)">*</span></label>
+              <input type="number" id="c-age" class="form-input" placeholder="e.g. 28" min="1" max="120" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Gender <span style="color:var(--red)">*</span></label>
+              <select id="c-gender" class="form-input">
+                <option value="">Select gender</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="other">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number <span style="color:var(--red)">*</span></label>
+              <input type="tel" id="c-phone" class="form-input" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address <span style="color:var(--red)">*</span></label>
+              <input type="email" id="c-email" class="form-input" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Date <span style="color:var(--red)">*</span></label>
+              <input type="date" id="c-date" class="form-input" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:1rem">
+            <label class="form-label">Condition / Symptoms <span style="color:var(--red)">*</span></label>
+            <textarea id="c-condition" class="form-input" rows="3" placeholder="Briefly describe your symptoms or the condition you'd like to discuss..."></textarea>
+          </div>
+          <div class="form-group" style="margin-top:1rem">
+            <label class="form-label">Specialisation Needed <span class="optional-badge">optional</span></label>
+            <select id="c-speciality" class="form-input">
+              <option value="">Any available doctor</option>
+              <option value="general">General Physician</option>
+              <option value="gynecology">Gynaecology &amp; Obstetrics</option>
+              <option value="endocrinology">Endocrinology</option>
+              <option value="dermatology">Dermatology</option>
+              <option value="neurology">Neurology</option>
+              <option value="psychiatry">Psychiatry &amp; Mental Health</option>
+              <option value="gastroenterology">Gastroenterology</option>
+              <option value="cardiology">Cardiology</option>
+            </select>
+          </div>
+          <div id="consultStep1Error" class="error-card hidden" style="margin-top:1rem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="consultStep1ErrorMsg"></span>
+          </div>
+          <div style="margin-top:1.5rem;display:flex;justify-content:flex-end">
+            <button class="btn-primary" onclick="consultNext1()">
+              Continue
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Consultation mode -->
+      <div id="consult-step-2" class="consult-panel hidden">
+        <div class="search-card">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0077B6" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            Choose Consultation Mode
+          </h2>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:1.6rem">Select how you'd like to connect with your doctor.</p>
+          <div class="mode-grid">
+            <div class="mode-card" id="mode-video" onclick="selectMode('video')">
+              <div class="mode-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              </div>
+              <div class="mode-title">Video Call</div>
+              <div class="mode-desc">Face-to-face consultation with your doctor via secure video link. Best for detailed assessments.</div>
+              <div class="mode-tag">Recommended</div>
+            </div>
+            <div class="mode-card" id="mode-voice" onclick="selectMode('voice')">
+              <div class="mode-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="mode-title">Voice Call</div>
+              <div class="mode-desc">Audio-only consultation for quick queries or when video isn't available. Private and convenient.</div>
+              <div class="mode-tag mode-tag-alt">Quick &amp; Easy</div>
+            </div>
+          </div>
+          <div id="consultStep2Error" class="error-card hidden" style="margin-top:1rem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Please select a consultation mode to continue.</span>
+          </div>
+
+          <!-- Available doctors preview -->
+          <div style="margin-top:1.8rem">
+            <div class="section-title">Available Doctors</div>
+            <div class="doctor-list">
+              <div class="doctor-card">
+                <div class="doctor-avatar">DR</div>
+                <div class="doctor-info">
+                  <div class="doctor-name">Dr. Radhika Menon</div>
+                  <div class="doctor-spec">General Physician · 12 yrs exp.</div>
+                  <div class="doctor-avail avail-now">Available now</div>
+                </div>
+                <div class="doctor-rating">4.9 <svg width="11" height="11" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              </div>
+              <div class="doctor-card">
+                <div class="doctor-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">DS</div>
+                <div class="doctor-info">
+                  <div class="doctor-name">Dr. Suresh Iyer</div>
+                  <div class="doctor-spec">Endocrinologist · 9 yrs exp.</div>
+                  <div class="doctor-avail avail-soon">Available in 15 min</div>
+                </div>
+                <div class="doctor-rating">4.8 <svg width="11" height="11" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              </div>
+              <div class="doctor-card">
+                <div class="doctor-avatar" style="background:linear-gradient(135deg,#0891b2,#22d3ee)">DA</div>
+                <div class="doctor-info">
+                  <div class="doctor-name">Dr. Ananya Krishnan</div>
+                  <div class="doctor-spec">Gynaecology · 15 yrs exp.</div>
+                  <div class="doctor-avail avail-soon">Available in 30 min</div>
+                </div>
+                <div class="doctor-rating">4.9 <svg width="11" height="11" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem;display:flex;justify-content:space-between">
+            <button class="btn-secondary" onclick="consultBack(1)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+              Back
+            </button>
+            <button class="btn-primary" onclick="consultNext2()">
+              Review &amp; Confirm
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Confirm -->
+      <div id="consult-step-3" class="consult-panel hidden">
+        <div class="search-card">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0077B6" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Review Your Request
+          </h2>
+          <div id="consultSummary" class="consult-summary"></div>
+          <div class="consult-notice">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            A confirmation with your doctor's details and call link will be sent to your email and phone within 5 minutes of booking.
+          </div>
+          <div style="margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center">
+            <button class="btn-secondary" onclick="consultBack(2)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+              Back
+            </button>
+            <button class="btn-primary btn-confirm" id="confirmBtn" onclick="submitConsult()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/></svg>
+              Confirm Booking
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div id="consult-success" class="consult-panel hidden">
+        <div class="consult-success-card">
+          <div class="success-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="success-title">Consultation Booked</div>
+          <div class="success-sub">Your request has been received. A doctor will connect with you shortly.</div>
+          <div id="successDetails" class="success-details"></div>
+          <div class="success-actions">
+            <button class="btn-primary" onclick="resetConsult()">Book Another</button>
+            <button class="btn-secondary" onclick="showPage('home', document.querySelector(\'.nav-links a\'))">Go to Home</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="2" width="8" height="20" rx="2"/><rect x="2" y="8" width="20" height="8" rx="2"/></svg>
+        Apollo Medical Intelligence
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showPage('home');return false">Home</a>
+        <a href="#" onclick="showPage('about');return false">About</a>
+        <a href="#" onclick="showPage('contact');return false">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 Apollo MediQ Technologies Pvt. Ltd. · For informational purposes only · Not medical advice</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

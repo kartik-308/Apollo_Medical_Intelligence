@@ -16,7 +16,7 @@ src_dir = os.path.dirname(current_dir)
 if src_dir not in sys.path:
     sys.path.insert(0, src_dir)
 
-from .models import AnalysisRequest, AnalysisResponse, TreatmentInsightsModel, TreatmentInsightModel, TimelineStatsModel
+from .models import AnalysisRequest, AnalysisResponse, TreatmentInsightsModel, TreatmentInsightModel, TimelineStatsModel, SymptomRequest, SymptomResponse
 from config import load_config
 
 logger = logging.getLogger(__name__)
@@ -286,3 +286,32 @@ async def get_api_status():
                 "timestamp": time.time()
             }
         )
+
+
+@router.post("/symptoms", response_model=SymptomResponse)
+async def predict_from_symptoms(request: SymptomRequest):
+    """
+    Predict likely diseases from a list of symptoms with optional demographic context.
+    Returns ranked predictions with confidence scores.
+    """
+    try:
+        from .symptom_engine import predict_diseases
+
+        if not request.symptoms:
+            return SymptomResponse(success=False, error_message="Please provide at least one symptom.")
+
+        predictions = predict_diseases(
+            symptoms=request.symptoms,
+            age=request.age,
+            gender=request.gender,
+            duration_weeks=request.duration_weeks,
+        )
+
+        if not predictions:
+            return SymptomResponse(success=False, error_message="No matching conditions found. Try adding more specific symptoms.")
+
+        return SymptomResponse(success=True, predictions=predictions)
+
+    except Exception as e:
+        logger.error(f"Symptom prediction error: {e}")
+        return SymptomResponse(success=False, error_message=str(e))
