@@ -146,7 +146,12 @@ class InsightEngine:
         treatment_data = {}
         
         for result in nlp_results:
-            post_url = f"reddit.com/post/{result.post_id}"  # Simplified URL
+            # Use pubmed URL format for pubmed posts, reddit for others
+            if result.post_id.startswith("pubmed_"):
+                pmid = result.post_id.replace("pubmed_", "")
+                post_url = f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+            else:
+                post_url = f"https://reddit.com/post/{result.post_id}"
             
             # Process treatments
             for treatment in result.treatments:
@@ -253,37 +258,32 @@ class InsightEngine:
     def compute_timeline_statistics(self, timelines: List) -> Dict[str, any]:
         """
         Compute timeline statistics for a treatment.
-        
-        Args:
-            timelines: List of TimelineMention objects
-            
-        Returns:
-            Dictionary with timeline statistics
+        Prefers 'recovery' timelines, falls back to 'duration' and 'onset'.
         """
         if not timelines:
+            return {'avg_days': None, 'min_days': None, 'max_days': None, 'recovery_mentions': 0}
+
+        # Priority order: recovery > duration > onset > any
+        for preferred_type in ('recovery', 'duration', 'onset', None):
+            if preferred_type is None:
+                subset = timelines
+            else:
+                subset = [t for t in timelines if t.timeline_type == preferred_type]
+
+            if not subset:
+                continue
+
+            days = [t.normalized_days for t in subset if t.normalized_days > 0]
+            if not days:
+                continue
+
+            avg = StatisticsCalculator.calculate_average_timeline(subset)
             return {
-                'avg_days': None,
-                'min_days': None,
-                'max_days': None,
-                'recovery_mentions': 0
+                'avg_days': int(avg),
+                'min_days': min(days),
+                'max_days': max(days),
+                'recovery_mentions': len(subset),
+                'timeline_type': preferred_type or 'mixed'
             }
-        
-        # Filter recovery timelines
-        recovery_timelines = [t for t in timelines if t.timeline_type == 'recovery']
-        
-        if not recovery_timelines:
-            return {
-                'avg_days': None,
-                'min_days': None,
-                'max_days': None,
-                'recovery_mentions': 0
-            }
-        
-        days = [t.normalized_days for t in recovery_timelines]
-        
-        return {
-            'avg_days': int(StatisticsCalculator.calculate_average_timeline(recovery_timelines)),
-            'min_days': min(days),
-            'max_days': max(days),
-            'recovery_mentions': len(recovery_timelines)
-        }
+
+        return {'avg_days': None, 'min_days': None, 'max_days': None, 'recovery_mentions': 0}

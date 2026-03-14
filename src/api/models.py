@@ -35,6 +35,13 @@ class TreatmentInsightModel(BaseModel):
     source_posts: List[str]
 
 
+class CredibilitySummaryModel(BaseModel):
+    """Credibility comparison between sources."""
+    reddit: dict
+    pubmed: dict
+    recommendation: str
+
+
 class TreatmentInsightsModel(BaseModel):
     """Model for complete treatment insights response."""
     condition: str
@@ -43,6 +50,7 @@ class TreatmentInsightsModel(BaseModel):
     treatments: List[TreatmentInsightModel]
     overall_side_effects: List[Tuple[str, int]]
     processing_time_seconds: float
+    credibility_summary: Optional[CredibilitySummaryModel] = None
 
 
 class AnalysisResponse(BaseModel):

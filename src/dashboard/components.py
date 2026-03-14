@@ -339,3 +339,59 @@ def render_sources(treatments: Dict[str, Any]) -> None:
             else:
                 full_url = f"https://{source}" if not source.startswith('reddit.com') else f"https://{source}"
                 st.markdown(f"{i}. [{source}]({full_url})")
+
+
+def render_credibility(credibility_summary: dict) -> None:
+    """
+    Render a source credibility comparison between Reddit and PubMed.
+
+    Args:
+        credibility_summary: Dict with 'reddit', 'pubmed', and 'recommendation' keys
+    """
+    st.markdown("### 🔬 Source Credibility")
+
+    if not credibility_summary:
+        st.info("No credibility data available")
+        return
+
+    reddit = credibility_summary.get("reddit", {})
+    pubmed = credibility_summary.get("pubmed", {})
+    recommendation = credibility_summary.get("recommendation", "")
+
+    col1, col2 = st.columns(2)
+
+    def label_color(label: str) -> str:
+        return {"High": "🟢", "Medium": "🟡", "Low": "🔴"}.get(label, "⚪")
+
+    with col1:
+        reddit_label = reddit.get("label", "N/A")
+        st.markdown(f"#### {label_color(reddit_label)} Reddit")
+        st.metric("Credibility Score", f"{reddit.get('average_score', 0)} / 100")
+        st.caption(f"Based on {reddit.get('count', 0)} posts")
+        st.info(reddit.get("description", ""))
+
+    with col2:
+        pubmed_label = pubmed.get("label", "N/A")
+        st.markdown(f"#### {label_color(pubmed_label)} PubMed")
+        st.metric("Credibility Score", f"{pubmed.get('average_score', 0)} / 100")
+        st.caption(f"Based on {pubmed.get('count', 0)} articles")
+        st.info(pubmed.get("description", ""))
+
+    # Visual score comparison bar chart
+    import plotly.graph_objects as go
+    fig = go.Figure(go.Bar(
+        x=["Reddit", "PubMed"],
+        y=[reddit.get("average_score", 0), pubmed.get("average_score", 0)],
+        marker_color=["#FF6B6B", "#4ECDC4"],
+        text=[f"{reddit.get('average_score', 0)}", f"{pubmed.get('average_score', 0)}"],
+        textposition="outside"
+    ))
+    fig.update_layout(
+        title="Average Credibility Score by Source",
+        yaxis=dict(range=[0, 105], title="Score (0-100)"),
+        height=300,
+        showlegend=False
+    )
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.caption(f"💡 {recommendation}")

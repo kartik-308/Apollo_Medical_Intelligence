@@ -61,9 +61,13 @@ class TimelineExtractor:
         """Build patterns for timeline type classification."""
         return {
             'recovery': [
-                r'\b(?:recovered|better|improved|healed|cured|fixed)\b',
-                r'\b(?:recovery|improvement|healing)\b',
-                r'\b(?:started feeling better|began to improve|got better)\b'
+                r'\b(?:recovered|better|improved|healed|cured|fixed|relief|resolved|cleared)\b',
+                r'\b(?:recovery|improvement|healing|progress|results)\b',
+                r'\b(?:started feeling better|began to improve|got better|feeling great)\b',
+                r'\b(?:worked|helped|effective|success|noticed difference|saw results)\b',
+                r'\b(?:symptoms gone|pain gone|acne cleared|periods regular|cycles normal)\b',
+                r'\b(?:after taking|after starting|after using|after trying)\b',
+                r'\b(?:within \d|after \d|in \d|took \d)\b',
             ],
             'onset': [
                 r'\b(?:started|began|onset|first|initial)\b',
@@ -71,7 +75,7 @@ class TimelineExtractor:
                 r'\b(?:noticed|experienced|developed)\b'
             ],
             'duration': [
-                r'\b(?:took|used|on|taking|using)\b.*\bfor\b',
+                r'\b(?:took|used|on|taking|using|been on|have been)\b',
                 r'\b(?:treatment lasted|therapy for|medication for)\b',
                 r'\b(?:continued|maintained|stayed on)\b'
             ],

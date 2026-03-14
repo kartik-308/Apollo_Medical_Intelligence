@@ -12,7 +12,8 @@ from components import (
     render_sentiment_analysis,
     render_side_effects,
     render_timelines,
-    render_sources
+    render_sources,
+    render_credibility
 )
 from visualizations import create_treatment_chart, create_sentiment_chart, create_timeline_chart
 
@@ -250,6 +251,9 @@ def display_treatment_insights(insights: Dict[str, Any]) -> None:
         st.info("No treatment data available to display")
         return
     
+    # Credibility comparison
+    render_credibility(insights.get("credibility_summary"))
+
     # Treatment comparison (Task 10.2)
     render_treatment_comparison(treatments)
     

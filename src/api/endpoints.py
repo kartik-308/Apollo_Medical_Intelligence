@@ -26,7 +26,7 @@ router = APIRouter()
 config = load_config()
 
 
-def convert_dataclass_to_pydantic(insights_dataclass) -> TreatmentInsightsModel:
+def convert_dataclass_to_pydantic(insights_dataclass, credibility_scores=None) -> TreatmentInsightsModel:
     """Convert TreatmentInsights dataclass to Pydantic model."""
     treatments = []
     for treatment in insights_dataclass.treatments:
@@ -36,7 +36,6 @@ def convert_dataclass_to_pydantic(insights_dataclass) -> TreatmentInsightsModel:
             max_days=treatment.timeline.get('max_days'),
             recovery_mentions=treatment.timeline.get('recovery_mentions', 0)
         )
-        
         treatment_model = TreatmentInsightModel(
             treatment_name=treatment.treatment_name,
             mention_count=treatment.mention_count,
@@ -49,14 +48,23 @@ def convert_dataclass_to_pydantic(insights_dataclass) -> TreatmentInsightsModel:
             source_posts=treatment.source_posts
         )
         treatments.append(treatment_model)
-    
+
+    # Build credibility summary if scores available
+    credibility_summary = None
+    if credibility_scores:
+        from insights.credibility import summarize_credibility
+        from .models import CredibilitySummaryModel
+        summary = summarize_credibility(credibility_scores)
+        credibility_summary = CredibilitySummaryModel(**summary)
+
     return TreatmentInsightsModel(
         condition=insights_dataclass.condition,
         analysis_timestamp=insights_dataclass.analysis_timestamp,
         total_posts_analyzed=insights_dataclass.total_posts_analyzed,
         treatments=treatments,
         overall_side_effects=insights_dataclass.overall_side_effects,
-        processing_time_seconds=insights_dataclass.processing_time_seconds
+        processing_time_seconds=insights_dataclass.processing_time_seconds,
+        credibility_summary=credibility_summary
     )
 
 
@@ -124,42 +132,52 @@ async def analyze_condition(request: AnalysisRequest):
             logger.error(f"Failed to initialize insight engine: {e}")
             raise HTTPException(status_code=500, detail=f"Insight engine initialization failed: {str(e)}")
         
-        # Step 3: Fetch Reddit posts
-        logger.info(f"Fetching Reddit posts for condition: {condition}")
+        # Step 3: Fetch from Reddit + PubMed
+        post_data = []
+        credibility_scores = []
+
+        # Reddit
+        logger.info(f"Fetching Reddit posts for: {condition}")
         try:
-            posts = scraper.fetch_posts(condition, limit=request.max_posts)
-            if not posts:
-                logger.warning(f"No posts found for condition: {condition}")
-                return AnalysisResponse(
-                    success=False,
-                    error_message=f"No Reddit posts found for condition '{condition}'. Try a different condition or check if Reddit API is accessible.",
-                    processing_time=time.time() - start_time
-                )
-            
-            logger.info(f"Successfully fetched {len(posts)} posts")
+            from insights.credibility import score_reddit, score_pubmed, summarize_credibility
+            reddit_limit = max(10, request.max_posts - 50)
+            posts = scraper.fetch_posts(condition, limit=reddit_limit)
+            for post in posts:
+                text = f"{post.title}\n\n{post.content}".strip()
+                if text:
+                    post_data.append((post.id, text))
+                    credibility_scores.append(score_reddit(post))
+            logger.info(f"Reddit: {len(posts)} posts")
         except Exception as e:
-            logger.error(f"Reddit scraping failed: {e}")
-            raise HTTPException(status_code=500, detail=f"Failed to fetch Reddit posts: {str(e)}")
-        
+            logger.warning(f"Reddit scraping failed (continuing): {e}")
+
+        # PubMed
+        logger.info(f"Fetching PubMed articles for: {condition}")
+        try:
+            from scraper.pubmed_scraper import PubMedScraper
+            pubmed = PubMedScraper()
+            articles = pubmed.fetch_articles(condition, limit=50)
+            for article in articles:
+                text = f"{article.title}\n\n{article.content}".strip()
+                if text:
+                    post_data.append((article.id, text))
+                    credibility_scores.append(score_pubmed(article))
+            logger.info(f"PubMed: {len(articles)} articles")
+        except Exception as e:
+            logger.warning(f"PubMed scraping failed (continuing): {e}")
+
+        if not post_data:
+            return AnalysisResponse(
+                success=False,
+                error_message=f"No data found for '{condition}' from Reddit or PubMed.",
+                processing_time=time.time() - start_time
+            )
+
+        logger.info(f"Total documents to process: {len(post_data)}")
+
         # Step 4: Process through NLP pipeline
         logger.info("Processing posts through NLP pipeline...")
         try:
-            # Convert posts to (post_id, text) tuples for NLP processing
-            post_data = []
-            for post in posts:
-                # Combine title and content for analysis
-                text = f"{post.title}\n\n{post.content}".strip()
-                if text:  # Only process non-empty posts
-                    post_data.append((post.id, text))
-            
-            if not post_data:
-                logger.warning("No valid post content found for NLP processing")
-                return AnalysisResponse(
-                    success=False,
-                    error_message="No valid post content found for analysis",
-                    processing_time=time.time() - start_time
-                )
-            
             # Process posts with progress logging
             def progress_callback(completed: int, total: int):
                 if completed % 10 == 0 or completed == total:
@@ -208,7 +226,7 @@ async def analyze_condition(request: AnalysisRequest):
         processing_time = time.time() - start_time
         
         try:
-            insights_model = convert_dataclass_to_pydantic(insights)
+            insights_model = convert_dataclass_to_pydantic(insights, credibility_scores)
             
             logger.info(f"Analysis successful for '{condition}': {len(insights.treatments)} treatments, "
                        f"{insights.total_posts_analyzed} posts analyzed in {processing_time:.2f}s")
